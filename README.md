@@ -1,4 +1,3 @@
-# Comandos_MySql-ParaLembrar-
 
 # 🐬 Comandos MySQL — Cheat Sheet
 

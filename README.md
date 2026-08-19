@@ -46,3 +46,36 @@ Um guia rápido e prático com os principais comandos do MySQL para consulta no 
 ---
 
 > 💡 **Dica:** Não se esqueça de sempre finalizar os comandos no terminal do MySQL com ponto e vírgula `;`.
+>
+## 🚀 5. Comandos Avançados e Utilitários
+
+### 🛠️ Modificação de Estrutura (ALTER & INDEX)
+| Comando | Descrição |
+| :--- | :--- |
+| `ALTER TABLE tabela ADD coluna tipo;` | Adiciona uma nova coluna a uma tabela existente |
+| `ALTER TABLE tabela DROP COLUMN coluna;` | Remove uma coluna de uma tabela |
+| `ALTER TABLE tabela MODIFY COLUMN coluna novo_tipo;` | Modifica o tipo de dado ou atributos de uma coluna |
+| `CREATE INDEX idx_nome ON tabela(coluna);` | Cria um índice para acelerar consultas na coluna |
+
+### 🗑️ Remoção e Limpeza de Dados
+| Comando | Descrição |
+| :--- | :--- |
+| `DELETE FROM tabela WHERE condicao;` | Apaga registros específicos sem apagar a tabela |
+| `TRUNCATE TABLE tabela;` | Apaga todos os registros rapidamente e reseta o contador do ID |
+
+### 🔍 Consultas Avançadas (JOINs, Agrupamento e Filtros)
+| Comando | Descrição |
+| :--- | :--- |
+| `SELECT * FROM t1 INNER JOIN t2 ON t1.id = t2.id_t1;` | Combina registros de duas tabelas onde há correspondência |
+| `SELECT * FROM t1 LEFT JOIN t2 ON t1.id = t2.id_t1;` | Retorna todos os dados da primeira tabela e os correspondentes da segunda |
+| `SELECT coluna, COUNT(*) FROM tabela GROUP BY coluna;` | Agrupa dados e realiza contagem/agregação |
+| `SELECT * FROM tabela ORDER BY coluna DESC LIMIT 10;` | Ordena do maior para o menor e limita a 10 resultados |
+
+### 🔐 Gestão de Usuários, Permissões e Backup
+| Comando | Descrição |
+| :--- | :--- |
+| `CREATE USER 'user'@'localhost' IDENTIFIED BY 'senha';` | Cria um novo usuário no banco |
+| `GRANT ALL PRIVILEGES ON banco.* TO 'user'@'localhost';` | Concede todas as permissões de um banco ao usuário |
+| `FLUSH PRIVILEGES;` | Recarrega as permissões do sistema |
+| `mysqldump -u root -p nome_banco > backup.sql` | *(Executar no terminal do SO)* Exporta o banco para um arquivo SQL |
+| `mysql -u root -p nome_banco < backup.sql` | *(Executar no terminal do SO)* Importa um arquivo SQL para o banco |
